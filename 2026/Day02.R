@@ -7,27 +7,28 @@ input <-
 
 # Partie 1 ----
 
-chemin <-
-  strsplit("roygbvroygbv","")[[1]]
+chaine <-
+  c("r","o","y","g","b","v")
 
 current = "r"
 travel = 0
 
 for(i in seq_along(input)){
-  
+    
   second <- input[i]
-  
-  travel <-
-    which(chemin == second) |> 
-    (\(.){.[. > which(chemin == current)[1]][1]})() |> 
-    (\(.){. - which(chemin == current)[1]})() |> 
-    (\(.){travel + .})()
+
+  if(which(chaine == current) < which(chaine == second)){
+    travel <-
+      travel + (which(chaine == second) - which(chaine == current))
+  } else {
+    travel <-
+      travel + (which(chaine == second) + which(rev(chaine) == current) - 1)
+  }
   
   current <- second
-  
   i = i + 1
+  
 }
-
 
 solution1 <-
   travel
